@@ -1,68 +1,53 @@
-# Charter & Crown — Playable Digital Edition
+# Crownward — Digital Edition
 
-A complete, browser-playable adaptation of the **Charter & Crown v0.2** tabletop design document.
-
-**First time playing?** Read the full player manual: [HOW-TO-PLAY.md](HOW-TO-PLAY.md).
+A complete, offline-playable browser implementation of the Crownward v09 board game rules.
 
 ## Play now
 
-Open [index.html](index.html) in a modern browser (Chrome, Edge, Firefox, Safari). There is no build step, server, account, network call, or external dependency.
+Open [index.html](index.html) in a modern browser. No server, build step, account, or internet connection is required.
 
-- **Solo vs AI** — play one noble house against 3–5 rival houses.
-- **Pass & Play** — 4–6 human sovereigns share one screen, choosing Royal Orders in secret.
-- **Autosave** — the current realm is stored in this browser's local storage and resumes on reload.
-- **Rules built in** — click **Codex** at any time for the full rules, card references, buildings and scoring.
+The game opens directly into the setup phase for a 4-player table: **Crimson is you, and the other three seats are computer opponents**. Click a highlighted outer-ring hex for your starting Village, then click one of the six highlighted sides for your starting Road. The computers will place their own starting realms and Round 1 will begin.
 
-The original design document is preserved as [design-doc.html](design-doc.html).
+Use **New game** at the top right to choose 4, 5, or 6 players, make any seat Human or Computer, and choose the First Player Crown. Multiple Human seats support pass-and-play on one device. All-Computer tables play themselves.
 
 ## What is implemented
 
-- Modular **37 / 49 / 61 hex** realms for 4 / 5 / 6 players, with terrain distribution, evenly spaced Home Hexes and guaranteed non-Ruins starting seats.
-- All **six Royal Orders** — Charter, Raise, Harvest, Muster, Trade, Court — with their Influence-powered Bonus lines.
-- All **six asymmetric Noble Houses**: Vance, Briar, Ironhold, Alver, Korr and Solis.
-- All **eight Season Events**, including Upkeep obligations, Market shifts, Early Frost, Pilgrimage and the Grand Tournament.
-- **Six building types**: Settlements, Keeps, Granaries, Watchtowers, Guildhalls/Ports and Cathedrals, with captures intact and Monument Pool tracking.
-- **Skirmishes** with secret 0–2 Gold commitments, terrain/building/Keep/Watchtower/Cathedral Defence, Korr tie-breaking, non-elimination retreats, and an eight-Banner supply per house.
-- **Trade Pacts**, neighbour swapping, Vance windfalls, the Royal Market, Guildhall discounts, and the full 1-for-1 Royal Fair rates.
-- **Exhaustion cycle** (Court recalls all), Upkeep Gold recalls, Influence hoarding, and Court's First Herald claim.
-- **Final scoring** for controlled buildings, five terrain Majorities (with Cathedrals counting twice for their terrain), Citadel Prestige, all twelve Secret Charter designs, stock sets, and the three tiebreakers.
-- **Interactive map**: hover/click any hex to inspect its terrain, control, building, Banners, yield and rule. Valid targets glow, enemy skirmish targets glow red, and your movable Banner stacks have blue rings.
-- **Responsive layout** for desktop and mobile, keyboard-activatable hexes, autosave/resume, pause-free AI turns, and a built-in tabbed card/rules Codex.
+- **Maps for 4–6 players:** exact v09 terrain bags (37 / 49 / 61 hexes), 1 / 2 / 3 Crown Citadels, 4 / 4 / 6 Ruins and Discovery tokens, and the full road/network model including boundary-side Roads.
+- **Full turn loop:** clockwise setup, rotating First Player Crown, two actions per turn, Harvest once per turn, Build, Tax, Bank Trade, player-to-player bundle trades, Charters, and end-of-turn timing.
+- **All structures:** Road, Village, Town, Keep, and Grand Wonder, including Keep overlays, linked Citadel placement, one-time Wonder adjacency VP, immediate VP, Market Toll, and Coin substitution.
+- **Complete content:** all 18 Decrees, 24 Charters, 6 Royal Council Bonus Tiles, and 15 Discovery Tokens from the design document.
+- **Every scoring ceremony:** Age I terrain/Road scoring, Age II Town/Keep scoring and per-Citadel influence, the secret Council vote with tie-break, final Keep/kingdom/Charter scoring, Council Bonus Tiles, and the full tie-breaker chain.
+- **Computer opponents:** heuristic players that place starting realms, Harvest, build and upgrade, choose Goldpeak outputs, claim Charters, vote in the Council, and evaluate trade offers.
+- **Playable interface:** clickable SVG map with legal-target highlighting, Harvest and Build dialogs, Bank/Rival trade dialogs, Charter claiming, Council ballots, help guide, final standings, and automatic local save/resume.
 
-## Digital table conventions
+The in-game **How to play** dialog contains a summarized reference. The full design document remains in [kingdom-builder-design.html](kingdom-builder-design.html).
 
-- Seat 1 (the first human in Solo, or Player 1 in Pass & Play) begins Season I as First Herald.
-- Every house begins with **1 Secret Charter**; House Solis begins with **2**.
-- The eight Season Events and 24 Secret Charter cards are shuffled without exposing hidden information. Discarded Charters are recycled if a draw ever needs them.
-- House Solis's once-per-game Court choice is offered as **Draw 3, keep 2** or **take +2 Prestige instead**.
-- An empowered Raise's resource discount is applied automatically to a matching build cost when possible and shown on the structure buttons.
-- If the Monument Pool empties, the current season finishes and final scoring follows immediately; otherwise the game ends after Season VI.
-- AI houses use the same costs, events, movement limits, defence and scoring as human players.
+## Tips for playing
+
+- When you choose a Build option, the board changes into **placement mode**: all legal hexes or sides glow gold. Click one to finish the build, or use **Cancel build** above the map.
+- A free Road from **Surveyor’s Charter** is a forced pending choice. Choose a highlighted side; it costs no action or Timber.
+- Claimable Royal Charters pulse gold and show a **Claim Charter** button. **Crown Treasury** only appears in the end-of-turn window once both actions are spent.
+- The game saves after every change in the browser’s local storage. **New game** replaces the saved realm only after you confirm the new table.
+
+## Verification
+
+The rules engine has no dependencies. Run its automated suite with Node.js:
+
+```powershell
+node tests/engine.test.js
+```
+
+The suite covers the board graph, all 4/5/6-player bags, setup, Coin substitution, every cost-changing Decree, Harvest yields, all 24 Charter predicates, Wonders, Market Toll, Discovery choices, trading, scoring, Council ties, final ties, and complete all-computer games across each player count.
+
+During development the interface was additionally exercised with jsdom, including 15 DOM/UI scenarios and three complete 4-player human-vs-computers games driven entirely through clicks. The playable build itself has no test-only dependencies.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| [index.html](index.html) | Entry point and page shell |
-| [styles.css](styles.css) | Visual system, responsive layout and animations |
-| [data.js](data.js) | Card, house, event, terrain, building and icon data |
-| [game.js](game.js) | Rules engine, AI opponents, rendering, persistence and interaction |
-| [HOW-TO-PLAY.md](HOW-TO-PLAY.md) | Complete player manual: setup, screens, Orders, Skirmishes, scoring, tips and troubleshooting |
-| [design-doc.html](design-doc.html) | Preserved original Charter & Crown v0.2 design document |
-| [tests/](tests/) | Optional automated browser tests (no runtime dependency) |
-
-## Tests
-
-The optional tests drive a headless Chrome instance through the real interface. They require Node 22+ and Chrome installed at the default Windows path.
-
-```powershell
-node tests/rules-test.mjs        # 119 rules assertions (realm, orders, houses, skirmishes, scoring…)
-node tests/ui-edge-tests.mjs     # Solis Court, empowerment, early ending, reload persistence
-node tests/playthrough.mjs       # full 4-player Solo game through the UI; PLAYERS=5/6, MODE=pass supported
-```
-
-Additional scripts under [tests/](tests/) capture the key screens for visual review.
-
-## Design credit
-
-**Charter & Crown** — Game Design Document v0.2 · A 4–6 player area-control / engine-building kingdom builder. This implementation follows that document's rules and uses the same card, house, event and terrain text.
+| [index.html](index.html) | Game shell and layout |
+| [styles.css](styles.css) | Responsive parchment-and-crimson visual design |
+| [game.js](game.js) | Pure rules engine and complete content data |
+| [ai.js](ai.js) | Heuristic computer opponents |
+| [app.js](app.js) | Board renderer, dialogs, controls, save/resume, and AI pacing |
+| [tests/engine.test.js](tests/engine.test.js) | Dependency-free rules and simulation tests |

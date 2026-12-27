@@ -1,0 +1,9 @@
+{
+  "name": "crownward-digital",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Playable offline browser implementation of the Crownward v09 board game.",
+  "scripts": {
+    "test": "node tests/engine.test.js"
+  }
+}

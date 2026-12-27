@@ -3,21 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1925" />
-  <meta name="description" content="Charter & Crown — a playable digital kingdom builder for 4–6 sovereigns. Expand your realm, outwit rival houses and claim the crown." />
-  <title>Charter &amp; Crown — Playable Kingdom Builder</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23132333' stroke='%23d8b36a' stroke-width='3'/%3E%3Cpath d='M15 43h34L46 22l-9 9-5-15-5 15-9-9-3 21z' fill='%23d8b36a'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#6d1f2e" />
+  <meta name="description" content="Crownward — a complete playable digital adaptation of the kingdom-building board game." />
+  <title>Crownward — Build a lasting realm</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="app"></div>
-  <noscript>
-    <div style="max-width:620px;margin:80px auto;padding:24px;border:1px solid #d8b36a;border-radius:14px;background:#132635;color:#f3ead9;font-family:Georgia,serif;line-height:1.6;">
-      <h1 style="color:#f6dc9e;">Charter &amp; Crown</h1>
-      <p>This playable realm needs JavaScript. Please enable JavaScript in your browser and reload the page.</p>
-    </div>
-  </noscript>
-  <script src="data.js"></script>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Crownward home" id="brand-link">
+        <span class="brand-crest" aria-hidden="true">♛</span>
+        <span class="brand-copy">
+          <span class="brand-name">Crownward</span>
+          <span class="brand-tagline">A realm across three ages</span>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="save-note" id="save-note" aria-live="polite"></span>
+        <button class="top-btn" type="button" data-action="open-help"><span aria-hidden="true">📖</span> How to play</button>
+        <button class="top-btn top-btn-accent" type="button" data-action="open-new-game"><span aria-hidden="true">✦</span> New game</button>
+      </div>
+    </header>
+
+    <main class="game-layout" id="game-layout">
+      <section class="board-column" aria-label="The realm">
+        <div class="board-card">
+          <div class="board-header" id="board-header"></div>
+          <div class="hint-bar" id="board-hint" aria-live="polite"></div>
+          <div class="board-stage">
+            <svg id="board" viewBox="-265 -235 530 470" role="img" aria-label="Crownward hex map"></svg>
+          </div>
+          <div class="board-footer">
+            <div class="board-legend" aria-label="Terrain legend">
+              <span><i style="background:#9dc26b"></i>Meadow</span>
+              <span><i style="background:#4b7f52"></i>Forest</span>
+              <span><i style="background:#9d9b93"></i>Hills</span>
+              <span><i style="background:#5c9cc0"></i>River</span>
+              <span><i style="background:#dfae3c"></i>Goldpeak</span>
+              <span><i style="background:#b9927a"></i>Ruins</span>
+              <span><i style="background:#8a2c3a"></i>Citadel</span>
+            </div>
+            <div class="board-footer-note">Hover a hex for details · <span class="mini-star">★</span> marks a Grand Wonder</div>
+          </div>
+        </div>
+
+        <section class="charter-section" id="charter-section" aria-labelledby="charter-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow-line">The Royal Chancery</span>
+              <h2 id="charter-title">Royal Charters</h2>
+            </div>
+            <div class="section-meta" id="charter-meta"></div>
+          </div>
+          <div class="charter-grid" id="charter-grid"></div>
+        </section>
+      </section>
+
+      <aside class="side-column" aria-label="Turn controls and realm ledger">
+        <section class="panel turn-panel" id="turn-panel" aria-live="polite"></section>
+        <section class="panel players-panel" id="players-panel" aria-labelledby="players-title"></section>
+        <section class="panel log-panel" aria-labelledby="log-title">
+          <div class="panel-heading">
+            <h3 id="log-title">Chronicle</h3>
+            <span class="panel-note">Latest first</span>
+          </div>
+          <ol class="log-list" id="log-list"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <span>♛ Crownward · Digital Edition v09</span>
+      <span>Built from the v09 rules · progress saves automatically in this browser</span>
+    </footer>
+  </div>
+
+  <div id="toast-root" aria-live="assertive" aria-atomic="true"></div>
+  <div id="modal-root" hidden></div>
+
   <script src="game.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
